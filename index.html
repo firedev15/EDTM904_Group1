@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Collaborative Learning Facilitator (LLM‑ready) — merged</title>
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Group and settings sidebar">
+      <div class="brand"><span class="dot" aria-hidden="true"></span> Collaborative Learning Facilitator</div>
+
+      <div class="row" style="margin-top:12px;">
+        <input id="newGroupName" placeholder="Enter Group Name" />
+        <button id="addGroupBtn" class="primary">Add</button>
+      </div>
+
+      <div id="groupList" class="group-list" role="list" aria-label="Groups"></div>
+
+      <div class="block">
+        <label class="row" style="gap:8px;align-items:center;">
+          <input id="aiMode" type="checkbox" aria-label="AI Moderator" />
+          <span>AI Moderator</span>
+        </label>
+      </div>
+
+      <div class="block">
+        <div class="row">
+          <button id="exportBtn">Export Chat</button>
+          <button id="clearBtn" title="Clear chat for current group">Clear Chat</button>
+        </div>
+      </div>
+      <br><br>
+      <button id="analysisBtn" title="Analyze participation and summary">Group Analysis</button>
+
+
+      <!-- User profile at bottom -->
+      <div class="profile">
+        <div class="pf-avatar" id="pfAvatar">A</div>
+        <div>
+          <div id="pfName" style="font-weight:700"></div>
+          <div id="pfGroup" class="pf-meta"></div>
+        </div>
+        <button class="logout" id="logoutBtn" title="Demo only">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="toolbar">
+        <div class="left">
+          <span id="activeGroupTitle" class="badge cyan">No group selected</span>
+          <span class="badge violet" id="participantCount">0 participants</span>
+          <span class="badge green" id="llmStatus">Manual</span>
+        </div>
+        <div class="right">
+          <button id="videoBtn" class="ghost" title="Coming soon: live video moderation" disabled>AI Speaking 🔈</button>
+          <button id="videoBtn" class="ghost" title="Coming soon: live video moderation" disabled>Video</button>
+          <button id="audioBtn" class="ghost" title="Coming soon: live audio moderation" disabled>Audio</button>
+          <button id="injectReflectionBtn">Inject Reflection Prompt</button>
+          <button id="guideQuestionBtn">Guiding Question</button>
+          <button id="summarizeBtn">Summarize Thread</button>
+        </div>
+      </div>
+
+      <div class="statusbar" id="statusbar" aria-live="polite"></div>
+
+      <div class="meter" aria-hidden="false">
+        <div class="label">Participation balance</div>
+        <div class="bar"><span id="participationFill" style="width:0%"></span></div>
+        <div id="participationText" class="label" style="width:auto"></div>
+      </div>
+
+      <section class="chat" id="chat" aria-label="Chat transcript"></section>
+
+      <section class="composer" aria-label="Message composer">
+        <div>
+          <div class="row">
+            <input id="displayName" placeholder="Your name" />
+            <select id="role">
+              <option value="student">Student</option>
+              <option value="facilitator">Facilitator</option>
+            </select>
+          </div>
+          <div class="tools">
+            <!-- <span class="badge" title="Tips">• Be specific • Use evidence • Invite peers</span> -->
+            <span class="badge" title="Prompt library" id="promptLibrary">Prompt Library ▾</span>
+          </div>
+        </div>
+        <div class="row">
+          <input id="message" placeholder="Type a message and press Enter…" />
+          <button id="sendBtn" class="primary">Send</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="promptDialog">
+    <form method="dialog" style="background:#0b1225;border:1px solid var(--border);color:var(--text);padding:16px;border-radius:12px;min-width:min(480px,90vw);">
+      <h3 style="margin-top:0">Scaffold Prompt Library</h3>
+      <p>Click to paste into the composer:</p>
+      <div id="promptItems" style="display:grid;gap:8px;max-height:45vh;overflow:auto"></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:12px;"><button>Close</button></div>
+    </form>
+  </dialog>
+
+  <!-- Group Analysis Dialog -->
+<dialog id="analysisDialog">
+  <form method="dialog" style="background:#0b1225;border:1px solid var(--border);color:var(--text);padding:16px;border-radius:12px;min-width:min(640px,95vw);">
+    <h3 style="margin-top:0">Group Analysis</h3>
+    <p id="groupMembers" style="font-size:14px;color:#94a3b8;margin-top:-6px;margin-bottom:10px;">
+  <!-- group members will appear here -->
+     </p>
+
+    <div style="display:grid;grid-template-columns: 320px 1fr; gap:16px; align-items:start;">
+      <div>
+        <canvas id="pieCanvas" width="320" height="320"
+                style="background:#0e1530;border:1px solid var(--border);border-radius:12px;"></canvas>
+        <div id="legend" style="font-size:12px;color:#94a3b8;margin-top:8px"></div>
+      </div>
+      <div>
+        <div id="analysisStats" style="font-size:14px;margin-bottom:12px"></div>
+        <div id="analysisSummary" style="white-space:pre-wrap;background:#0e1530;border:1px solid var(--border);padding:10px;border-radius:10px"></div>
+        <div id="nextSpeaker" style="margin-top:12px;font-weight:700;color:#a5b4fc"></div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:12px"><button>Close</button></div>
+  </form>
+</dialog>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
